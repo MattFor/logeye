@@ -601,7 +601,7 @@
 
 ---
 
-## [1.0.0] - 23-03-2026
+## [1.0.0] - 13:22 CEST 23-03-2026
 
 ### Added
 
@@ -630,4 +630,3 @@
 [1.1.2]: https://github.com/MattFor/logeye/releases/tag/v1.1.2
 [1.1.1]: https://github.com/MattFor/logeye/releases/tag/v1.1.1
 [1.1.0]: https://github.com/MattFor/logeye/releases/tag/v1.1.0
-[1.0.0]: https://github.com/MattFor/logeye/releases/tag/v1.0.0

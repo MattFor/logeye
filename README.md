@@ -7,12 +7,100 @@
 
 **Understand exactly what your code is doing in real time, no debugger needed.**
 
+## Features
+
 LogEye is a frictionless runtime logger for Python that shows variable changes, function calls, and data mutations as
 they happen.
 
 **Think of it as "print debugging" just better - automated, structured, easy to drop into, and remove from any codebase**
 
-## Installation
+### Who is it for?
+
+LogEye helps you see how your code executes step by step.
+
+Perfect for:
+
+- beginners learning programming
+- students studying algorithms
+- teachers explaining concepts
+
+No more scattered `print()` calls. No debugger setup. Simply run your code and see everything.
+
+Why keep doing this?
+
+```python
+print(x)
+print(y)
+print(queue)
+```
+
+When a single `@log` suffices?
+
+```commandline
+Popped (0, 'A') from queue
+Pushed (1, 'B') onto queue
+Pushed (4, 'C') onto queue
+```
+
+### What does it do?
+
+Core features:
+
+- educational mode for algorithm tracing
+- log values with automatic variable name inference
+- trace function calls, local variables, and returns
+- track object and data structure mutations in real time
+- format messages using f-string, template, or scope variables
+
+Advanced features:
+
+- filter variables and control verbosity (`level`, `filter`, `threshold`)
+- log to files or stdout
+- recursively track nested structures
+- AST-based name inference (including multi-line assignments)
+
+However, keep in mind that name inference is best-effort and may not be accurate in some more extreme cases.
+
+#### What exactly does it track?
+
+Without changing your code, LogEye shows:
+
+- function calls and returns
+- local variables inside functions
+- object attribute changes
+- list / dict / set / deque mutations, `heapq` operations included
+- nested structures
+- recursion and call depth
+- generators, exceptions, builtins, async functions and async generators
+
+#### It never changes what your program does
+
+LogEye only watches. A list your function sorts in place is still sorted for the caller, an object keeps its class and
+its methods, and two names for the same list stay two names for the same list:
+
+```python
+from logeye import log
+
+
+@log
+def sort_scores(scores):
+	scores.sort(reverse=True)
+
+
+results = [72, 95, 58]
+sort_scores(results)
+print(results)
+```
+
+```commandline
+[0.003s] example.py:10 (call) sort_scores args=([72, 95, 58])
+[0.004s] example.py:4 (set) sort_scores.scores = [72, 95, 58]
+[0.004s] example.py:6 (change) sort_scores.scores.sort(...) -> [95, 72, 58]
+[0.004s] example.py:6 (return) sort_scores args=([72, 95, 58]) -> None
+[95, 72, 58]
+```
+
+## Install
 
 ```bash
 pip install logeye
@@ -20,7 +108,9 @@ pip install logeye
 
 No dependencies, Python 3.8 to 3.14, any operating system.
 
-## Quick example
+## Usage
+
+### Quick example
 
 ```python
 from logeye import log
@@ -55,7 +145,7 @@ Output:
 [0.004s] add_edu(2, 3) returned 5
 ```
 
-# Table of Contents
+### Table of Contents
 
 - [Who is it for?](#who-is-it-for)
 - [What does it do?](#what-does-it-do)
@@ -79,93 +169,7 @@ Output:
 - [Contact](#contact)
 - [License](#license)
 
-## Who is it for?
-
-LogEye helps you see how your code executes step by step.
-
-Perfect for:
-
-- beginners learning programming
-- students studying algorithms
-- teachers explaining concepts
-
-No more scattered `print()` calls. No debugger setup. Simply run your code and see everything.
-
-Why keep doing this?
-
-```python
-print(x)
-print(y)
-print(queue)
-```
-
-When a single `@log` suffices?
-
-```commandline
-Popped (0, 'A') from queue
-Pushed (1, 'B') onto queue
-Pushed (4, 'C') onto queue
-```
-
-## What does it do?
-
-Core features:
-
-- educational mode for algorithm tracing
-- log values with automatic variable name inference
-- trace function calls, local variables, and returns
-- track object and data structure mutations in real time
-- format messages using f-string, template, or scope variables
-
-Advanced features:
-
-- filter variables and control verbosity (`level`, `filter`, `threshold`)
-- log to files or stdout
-- recursively track nested structures
-- AST-based name inference (including multi-line assignments)
-
-However, keep in mind that name inference is best-effort and may not be accurate in some more extreme cases.
-
-### What exactly does it track?
-
-Without changing your code, LogEye shows:
-
-- function calls and returns
-- local variables inside functions
-- object attribute changes
-- list / dict / set / deque mutations, `heapq` operations included
-- nested structures
-- recursion and call depth
-- generators, exceptions, builtins, async functions and async generators
-
-### It never changes what your program does
-
-LogEye only watches. A list your function sorts in place is still sorted for the caller, an object keeps its class and
-its methods, and two names for the same list stay two names for the same list:
-
-```python
-from logeye import log
-
-
-@log
-def sort_scores(scores):
-	scores.sort(reverse=True)
-
-
-results = [72, 95, 58]
-sort_scores(results)
-print(results)
-```
-
-```commandline
-[0.003s] example.py:10 (call) sort_scores args=([72, 95, 58])
-[0.004s] example.py:4 (set) sort_scores.scores = [72, 95, 58]
-[0.004s] example.py:6 (change) sort_scores.scores.sort(...) -> [95, 72, 58]
-[0.004s] example.py:6 (return) sort_scores args=([72, 95, 58]) -> None
-[95, 72, 58]
-```
-
-## Quick start
+### Quick start
 
 ```python
 from logeye import log
@@ -203,7 +207,7 @@ Example output:
 [0.005s] example.py:20 (change) config.debug = False
 ```
 
-# Educational Mode!
+### Educational Mode!
 
 Educational mode is designed to make algorithms read like a story instead of a trace. :)
 
@@ -228,11 +232,11 @@ set_mode("edu")
 def my_function(): ...
 ```
 
-## Before vs After
+#### Before vs After
 
 The same Dijkstra run, with a `heapq` priority queue, from [demos/06_graphs.py](demos/06_graphs.py).
 
-### Default mode
+##### Default mode
 
 Narrowed with `filter=["distances", "queue"]`:
 
@@ -253,7 +257,7 @@ Narrowed with `filter=["distances", "queue"]`:
 
 ---
 
-### Educational mode
+##### Educational mode
 
 ```text
 Calling dijkstra({'A': {'B': 1, 'C': 4}, 'B': {'C': 2, 'D': 5}, 'C': {'D': 1}, 'D': {}}, 'A')
@@ -274,7 +278,7 @@ Pushed (1, 'B') onto queue
 dijkstra({'A': {'B': 1, 'C': 4}, 'B': {'C': 2, 'D': 5}, 'C': {'D': 1}, 'D': {}}, 'A') returned {'A': 0, 'B': 1, 'C': 3, 'D': 4}
 ```
 
-## What changes in educational mode
+#### What changes in educational mode
 
 - Function calls become readable:
 
@@ -296,7 +300,7 @@ dijkstra({'A': {'B': 1, 'C': 4}, 'B': {'C': 2, 'D': 5}, 'C': {'D': 1}, 'D': {}},
   Added 5 to the end of arr
   ```
 
-## Example - Educational Factorial
+#### Example - Educational Factorial
 
 ```python
 from logeye import log, l
@@ -344,7 +348,7 @@ It’s especially useful for:
 
 [demos/05_educational_mode.py](demos/05_educational_mode.py) walks through bubble sort, binary search and radix sort.
 
-## Logging functions
+### Logging functions
 
 Decorate a function or wrap it with `log`:
 
@@ -378,11 +382,11 @@ This will log:
 Recursion, nested functions, generators, exceptions, methods, builtins (`log(len)`), async functions and async
 generators are covered too, see [demos/02_functions.py](demos/02_functions.py) and [demos/10_native_and_async.py](demos/10_native_and_async.py).
 
-## Advanced function logging
+### Advanced function logging
 
 You can customise how functions are logged using `@log(...)`:
 
-### Control verbosity
+#### Control verbosity
 
 ```python
 from logeye import log
@@ -394,7 +398,7 @@ def foo():
 	return x
 ```
 
-#### Levels:
+##### Levels:
 
 - "call" - only function calls and returns
 - "state" - no call lines, just variable changes and the result
@@ -439,7 +443,7 @@ def foo():
 
 Logs for this function will be written to a file instead of stdout.
 
-### Combos
+#### Combos
 
 ```python
 from logeye import log
@@ -454,7 +458,7 @@ def process():
 
 [demos/08_filtering.py](demos/08_filtering.py) shows each option on the same function.
 
-## Logging objects
+### Logging objects
 
 `log()` wraps a mapping into a logged object you can also use with attribute access:
 
@@ -495,7 +499,7 @@ user.name = "For"
 
 Instances stay real instances: `type(user) is User` still holds. See [demos/04_classes.py](demos/04_classes.py).
 
-## Messages
+### Messages
 
 Use `log()` with a string to emit a formatted message:
 
@@ -519,17 +523,17 @@ log("Current user: {}, email: {}", "Matt", "mattfor@relaxy.xyz")
 `$apath` give the current file's name, relative path and absolute path. Only the template is expanded: a value that
 happens to contain `$something` or `{}` is printed as is.
 
-## Utility functions
+### Utility functions
 
-### `watch(value, name=None)`
+#### `watch(value, name=None)`
 
 Logs a value without wrapping or changing it, then keeps reporting the variable it was assigned to.
 
-### `toggle_logs(True/False)`
+#### `toggle_logs(True/False)`
 
 Disable or enable logging globally.
 
-### `set_path_mode(mode)`
+#### `set_path_mode(mode)`
 
 Controls how file paths are shown in output.
 
@@ -539,7 +543,7 @@ Accepted values:
 - `project`
 - `file`
 
-### `set_output_formatter(func)`
+#### `set_output_formatter(func)`
 
 Replace the default formatter.
 
@@ -552,15 +556,15 @@ func(elapsed, kind, name, value, filename, lineno)
 The formatter may take fewer positional arguments (`func(elapsed, kind, name, value)`), and returning `None` drops the
 line.
 
-### `reset_output_formatter()`
+#### `reset_output_formatter()`
 
 Restore the built-in formatter.
 
-### `stop_watching()`
+#### `stop_watching()`
 
 Remove the line tracer `watch()` installs, restoring whatever tracer was there before.
 
-## Output format
+### Output format
 
 By default, messages look like this:  
 (note, the path by default is relative to the run directory of the file you're launching the module in)
@@ -575,7 +579,7 @@ For plain messages:
 [0.123s] path/to/file.py:42 some text
 ```
 
-### File logging
+#### File logging
 
 ```python
 from logeye import set_global_log_file, toggle_global_log_file
@@ -587,7 +591,7 @@ toggle_global_log_file(True)
 All logs will now be written to the specified file.
 To disable: `toggle_global_log_file(False)`
 
-## Demos
+### Demos
 
 [demos/](demos/) is a guided tour, one topic per file, from a one-minute quick start to educational mode, classes,
 filtering, file output and async functions. Run one, or all of them:
@@ -600,12 +604,7 @@ python demos/run_all.py
 Every demo's exact output is checked in CI and kept in [tests/demo_output/](tests/demo_output/), so you can read what
 each one prints without running it.
 
-# Inspiration
-
-Idea came to be during Warsaw IT Days 2026. During the Python lecture "Logging module adventures".  
-I thought there definitely was an easier way to do it without repeating yourself constantly, and it turns out there was!
-
-## Limitations
+### Limitations
 
 - variable name inference is **best-effort** and may fail in complex or highly dynamic expressions
 - some edge cases (e.g. deeply nested calls, chained expressions, unusual syntax) may fall back to a generic name or
@@ -630,7 +629,7 @@ I thought there definitely was an easier way to do it without repeating yourself
 Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the setup, the checks CI
 runs, and how releases are made.
 
-## Contact
+### Contact
 
 If you have questions, ideas, or run into issues:
 
@@ -638,10 +637,15 @@ If you have questions, ideas, or run into issues:
 - or email me mattfor@relaxy.xyz
 - or add me on discord @mattfor
 
-## Notable contributors
+### Notable contributors
 
 - @OutSquareCapital Helped with typing and refactoring
 
 ## License
 
 MIT, see [LICENSE](LICENSE). By [MattFor](https://github.com/MattFor).
+
+### Inspiration
+
+Idea came to be during Warsaw IT Days 2026. During the Python lecture "Logging module adventures".  
+I thought there definitely was an easier way to do it without repeating yourself constantly, and it turns out there was!
