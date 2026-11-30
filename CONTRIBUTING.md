@@ -69,7 +69,7 @@ and review the diff of `tests/demo_output/`.
 There is no version to bump: it comes from the git tag.
 
 1. Rename `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - HH:MM CEST DD-MM-YYYY`
-   (keeping a new empty `## [Unreleased]` above it) and commit it as `Release vX.Y.Z`.
+   (keeping a new empty `## [Unreleased]` above it) and commit it as `LogEye vX.Y.Z`.
 2. Tag it: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin master vX.Y.Z`.
 3. The release workflow runs every check, builds, publishes to PyPI and fills in
    the GitHub release with that changelog section.
