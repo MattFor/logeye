@@ -7,6 +7,8 @@
 
 **Understand exactly what your code is doing in real time, no debugger needed.**
 
+![A small Collatz function under @log, then its run: every call, assignment, list append and the return value, line by line](docs/images/collatz-trace.png)
+
 ## Features
 
 LogEye is a frictionless runtime logger for Python that shows variable changes, function calls, and data mutations as
