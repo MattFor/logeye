@@ -581,13 +581,13 @@ Removes the line tracer that `watch()` installs and restores the tracer that was
 By default, a line looks like this. The path is the file name only: change it with `set_path_mode`.
 
 ```commandline
-[0.123s] path/to/file.py:42 (set) x = 10
+[0.123s] file.py:42 (set) x = 10
 ```
 
 A plain message:
 
 ```commandline
-[0.123s] path/to/file.py:42 some text
+[0.123s] file.py:42 some text
 ```
 
 #### File logging
