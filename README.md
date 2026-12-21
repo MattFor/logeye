@@ -535,7 +535,11 @@ log("Current user: {}, email: {}", "Matt", "mattfor@relaxy.xyz")
 `$name` placeholders take values from the caller's scope. `{}` placeholders take the arguments. `$fpath`, `$rpath` and
 `$apath` give the name, the relative path and the absolute path of the current file.
 
-LogEye expands only the template. A value that contains `$something` or `{}` prints without changes.
+LogEye expands only the template. An argument that contains `$something` or `{}` prints without changes.
+
+The template is the first argument, also when it is an f-string or a variable. Do not put text from users in it. A
+`$name` in that text prints the value of your variable `name`. If the call has more arguments, `{name}` and
+`{name.attribute}` do the same. Give such text as an argument: `log("{}", text)`.
 
 ### Utility functions
 
