@@ -7,7 +7,7 @@
 
 **Understand exactly what your code is doing in real time, no debugger needed.**
 
-![Four Python scripts with @log and what LogEye prints when they run: an average with each change of total, a recursive factorial and a shortest path in plain sentences, and changes to an object and a dict](docs/images/showcase.png)
+![Four Python scripts with @log and what LogEye prints when they run: an average with each change of total, a recursive factorial and a shortest path in plain sentences, and changes to an object and a dict](https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/showcase.png)
 
 ## Features
 
