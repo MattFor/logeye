@@ -7,7 +7,7 @@
 
 **Understand exactly what your code is doing in real time, no debugger needed.**
 
-![A Collatz function under @log, shown with bat, then its run: each call, assignment, list append and the return value, line by line](docs/images/collatz-trace.png)
+![Four Python scripts with @log and what LogEye prints when they run: an average with each change of total, a recursive factorial and a shortest path in plain sentences, and changes to an object and a dict](docs/images/showcase.png)
 
 ## Features
 
