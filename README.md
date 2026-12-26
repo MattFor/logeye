@@ -34,12 +34,12 @@ LogEye has no dependencies. It runs on Python 3.8 to 3.14, on all operating syst
 ```python
 from logeye import log
 
-total = log(10)                       # (set) total = 10
-config = log({"port": 8080})          # logs each later change of config
-log("Listening on $total sockets")    # a message with values from the scope
+total = log(10)  # (set) total = 10
+config = log({"port": 8080})  # logs each later change of config
+log("Listening on $total sockets")  # a message with values from the scope
 
 
-@log                                  # every step of a function
+@log  # every step of a function
 def area(w, h): ...
 
 
@@ -47,7 +47,7 @@ def area(w, h): ...
 def load(path): ...
 
 
-@log                                  # each new object and each change to it
+@log  # each new object and each change to it
 class User: ...
 ```
 
