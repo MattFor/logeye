@@ -4,6 +4,9 @@
 [![PyPI](https://img.shields.io/pypi/v/logeye)](https://pypi.org/project/logeye/)
 [![Python](https://img.shields.io/pypi/pyversions/logeye)](https://pypi.org/project/logeye/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![|](https://img.shields.io/badge/-6e7681?style=flat)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/T2yNra8A9x)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/mattfor)
 
 **Shows what Python code does in real time, with no debugger.**
 
