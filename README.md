@@ -1,4 +1,4 @@
-# LogEye
+<h1><img src="https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/logo.svg" alt="LogEye" height="72"></h1>
 
 [![CI](https://github.com/MattFor/logeye/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/logeye/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/logeye)](https://pypi.org/project/logeye/)
@@ -10,7 +10,7 @@
 
 **Shows what Python code does in real time, with no debugger.**
 
-![A shopping cart script runs line by line beside its LogEye trace, and one trace line stands out: the second call starts with the tea of the first call in its cart](https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/showcase.gif)
+![A shopping cart script runs line by line beside its LogEye trace, and the second call starts with the tea of the first call in its cart](https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/showcase.gif)
 
 One `@log` line, and the bug is in plain sight: the second cart starts with the tea of the first one, because Python shares
 a default list between calls.
