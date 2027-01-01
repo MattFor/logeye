@@ -1,4 +1,4 @@
-<h1><img src="https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/logo.svg" alt="LogEye" height="72"></h1>
+<h1><img src="https://raw.githubusercontent.com/MattFor/logeye/master/docs/images/logo.webp" alt="LogEye" height="72"></h1>
 
 [![CI](https://github.com/MattFor/logeye/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/logeye/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/logeye)](https://pypi.org/project/logeye/)
