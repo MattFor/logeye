@@ -15,6 +15,8 @@
 One `@log` line, and the bug is in plain sight: the second cart starts with the tea of the first one, because Python shares
 a default list between calls.
 
+**[logeye.mattfor.com](https://logeye.mattfor.com)** runs Python with LogEye in the browser, with sample algorithms and a form for the options.
+
 ## Features
 
 - Each call, return value and variable change prints as it occurs, with its file and line. Nothing to step through.
